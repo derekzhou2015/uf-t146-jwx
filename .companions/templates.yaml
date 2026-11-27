@@ -1,0 +1,43 @@
+# Template manifest: maps template filenames to destination paths
+# and declares which modules each template applies to.
+#
+# Scope rules:
+#   skip: [list]  — applies to all modules except listed
+#   only: [list]  — applies only to listed modules
+#   (neither)     — applies to all modules
+#   skip and only are mutually exclusive.
+
+templates:
+  dependabot.yml:
+    dest: .github/dependabot.yml
+    skip: [benchmarks]
+  lint.yml:
+    dest: .github/workflows/lint.yml
+    skip: [benchmarks]
+  golangci.yml:
+    dest: .golangci.yml
+    skip: [benchmarks, examples]
+  ci.yml:
+    dest: .github/workflows/ci.yml
+    skip: [benchmarks]
+  assign-issue.yml:
+    dest: .github/workflows/assign-issue.yml
+  assign-pr.yml:
+    dest: .github/workflows/assign-pr.yml
+  auto-assign-pr.yml:
+    dest: .github/auto-assign-pr.yml
+  # Both fuzz templates sweep every package returned by `go list ./...`, so
+  # subpackage targets run without a per-module matrix, and a module with no
+  # Fuzz* target anywhere fails the job loudly instead of passing vacuously.
+  # A module listed in `skip` therefore has NO fuzz coverage at all — only add
+  # one here when that is intended, and say why:
+  #   benchmarks  — no application code, only benchmark suites
+  #   examples    — example_test.go only, no Fuzz* targets
+  #   jwkfetch    — no Fuzz* targets defined
+  #   jwxmigrate  — no Fuzz* targets defined
+  fuzz.yml:
+    dest: .github/workflows/fuzz.yml
+    skip: [benchmarks, examples, jwkfetch, jwxmigrate]
+  fuzz-pr.yml:
+    dest: .github/workflows/fuzz-pr.yml
+    skip: [benchmarks, examples, jwkfetch, jwxmigrate]
